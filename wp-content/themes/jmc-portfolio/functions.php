@@ -114,7 +114,8 @@ remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 remove_action( 'admin_print_styles', 'print_emoji_styles' );
 add_filter( 'emoji_svg_url', '__return_false' );
 
-// Project cards load the 1536px copy (1920px on 2x screens), whatever their layout width.
+// Project cards load the 1536px copy (1920px on 2x screens) above phone width, whatever
+// their layout width.
 // They are screenshots full of small UI text, which turned soft at the copy the layout
 // width picked; the bento's large tile also crops to a near-square box and was being
 // upscaled. Those copies are ~45-70 KB. The class marks the image here; `sizes` is set in
@@ -149,7 +150,9 @@ add_filter(
 			|| ( is_singular( 'project' )
 				&& ( str_contains( $class, ' wp-post-image ' ) || preg_match( '/ wp-image-\d+ /', $class ) ) );
 		if ( $hd ) {
-			$tags->set_attribute( 'sizes', '1280px' );
+			// Phones: the real width (cards and project images are full-width there), so a
+			// 1x/2x phone isn't sent 1536px; 3x phones still get it. Larger screens: 1280px.
+			$tags->set_attribute( 'sizes', '(max-width: 800px) 100vw, 1280px' );
 		}
 		return $tags->get_updated_html();
 	},
