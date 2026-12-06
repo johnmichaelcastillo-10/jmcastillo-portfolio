@@ -119,7 +119,8 @@ add_filter( 'emoji_svg_url', '__return_false' );
 // width picked; the bento's large tile also crops to a near-square box and was being
 // upscaled. Those copies are ~45-70 KB. The class marks the image here; `sizes` is set in
 // wp_content_img_tag because WordPress adds `auto,` to lazy images after blocks render,
-// and with `auto` the browser goes back to the layout width.
+// and with `auto` the browser goes back to the layout width. Project pages get the same
+// for their featured image and the screenshots in the write-up (`wp-image-<id>`).
 add_filter(
 	'render_block_core/post-featured-image',
 	static function ( string $html, array $block ): string {
@@ -140,8 +141,14 @@ add_filter(
 	'wp_content_img_tag',
 	static function ( string $img ): string {
 		$tags = new WP_HTML_Tag_Processor( $img );
-		if ( $tags->next_tag( array( 'tag_name' => 'img', 'class_name' => 'card-image-hd' ) )
-			&& $tags->get_attribute( 'srcset' ) ) {
+		if ( ! $tags->next_tag( 'img' ) || ! $tags->get_attribute( 'srcset' ) ) {
+			return $img;
+		}
+		$class = ' ' . ( $tags->get_attribute( 'class' ) ?? '' ) . ' ';
+		$hd    = str_contains( $class, ' card-image-hd ' )
+			|| ( is_singular( 'project' )
+				&& ( str_contains( $class, ' wp-post-image ' ) || preg_match( '/ wp-image-\d+ /', $class ) ) );
+		if ( $hd ) {
 			$tags->set_attribute( 'sizes', '1280px' );
 		}
 		return $tags->get_updated_html();
