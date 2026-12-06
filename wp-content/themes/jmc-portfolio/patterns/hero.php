@@ -56,7 +56,7 @@ $hero_srcset = sprintf(
 
 <!-- wp:group {"className":"hero-media","layout":{"type":"default"}} -->
 <div class="wp-block-group hero-media"><!-- wp:html -->
-<figure class="wp-block-image size-full hero-figure"><img src="<?php echo esc_url( $hero_src ); ?>" srcset="<?php echo esc_attr( $hero_srcset ); ?>" sizes="(max-width: 640px) calc(100vw - 2rem), 470px" width="1026" height="1282" alt="Close-up of colourful PHP code in a code editor" style="aspect-ratio:4/5;object-fit:cover"/></figure>
+<figure class="wp-block-image size-full hero-figure"><img src="<?php echo esc_url( $hero_src ); ?>" srcset="<?php echo esc_attr( $hero_srcset ); ?>" sizes="(max-width: 640px) calc(100vw - 2rem), 940px" width="1026" height="1282" alt="Close-up of colourful PHP code in a code editor" style="aspect-ratio:4/5;object-fit:cover"/></figure>
 <!-- /wp:html -->
 
 <!-- wp:html -->
