@@ -30,7 +30,7 @@ if ( ! jmc_has_projects() ) {
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":6,"pages":0,"offset":0,"postType":"project","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"project-cards is-bento"} -->
+<!-- wp:query {"queryId":1,"query":{"perPage":3,"pages":0,"offset":0,"postType":"project","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"className":"project-cards is-bento"} -->
 <div class="wp-block-query project-cards is-bento"><!-- wp:post-template -->
 <!-- wp:post-featured-image {"aspectRatio":"16/10","className":"card-media"} /-->
 
