@@ -114,6 +114,41 @@ remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
 remove_action( 'admin_print_styles', 'print_emoji_styles' );
 add_filter( 'emoji_svg_url', '__return_false' );
 
+// The bento's large tile (first card of the home query) crops its 16:10 image to a
+// near-square box, so it is wider than its layout width suggests: at ~780px CSS wide it
+// covers ~1250px of image. WordPress's default `sizes` picked the 1024px copy and the
+// browser upscaled it (blurry). Tell it the real width the crop needs. The class marks the
+// image here; `sizes` is set in wp_content_img_tag because WordPress adds `auto,` to lazy
+// images after blocks render, and with `auto` the browser goes back to the layout width.
+add_filter(
+	'render_block_core/query',
+	static function ( string $html, array $block ): string {
+		if ( ! str_contains( $block['attrs']['className'] ?? '', 'is-bento' ) ) {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag( array( 'tag_name' => 'img', 'class_name' => 'wp-post-image' ) ) ) {
+			$tags->add_class( 'bento-lead-image' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+
+add_filter(
+	'wp_content_img_tag',
+	static function ( string $img ): string {
+		$tags = new WP_HTML_Tag_Processor( $img );
+		if ( $tags->next_tag( array( 'tag_name' => 'img', 'class_name' => 'bento-lead-image' ) )
+			&& $tags->get_attribute( 'srcset' ) ) {
+			$tags->set_attribute( 'sizes', '(max-width: 1024px) 100vw, 1280px' );
+		}
+		return $tags->get_updated_html();
+	},
+	20
+);
+
 // "Name · Tagline" instead of WordPress's en dash.
 add_filter( 'document_title_separator', static fn() => '·' );
 
