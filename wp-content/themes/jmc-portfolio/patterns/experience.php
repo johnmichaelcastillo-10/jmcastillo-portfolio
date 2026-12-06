@@ -15,7 +15,7 @@ $jobs = array(
 	array(
 		'current' => true,
 		'dates'   => 'Mar 2025 to now',
-		'role'    => 'Junior Programmer',
+		'role'    => 'Full-Stack Junior Programmer',
 		'org'     => 'Mets Cold Storage Services Inc.',
 		'place'   => 'Makati',
 		'points'  => array(
@@ -23,6 +23,7 @@ $jobs = array(
 			'Build data-import features and write the T-SQL queries and stored procedures behind them.',
 			'Harden data access by replacing concatenated SQL with parameterized queries.',
 			'Investigate and fix reported production issues.',
+			'Work in an AI-driven development team, using AI coding assistants day to day.',
 		),
 		'stack'   => array( 'C#', 'ASP.NET Web Forms', 'SQL Server', 'DevExpress', 'jQuery' ),
 	),
@@ -93,7 +94,7 @@ $jobs = array(
 	<span class="icon-chip icon-chip-lg"><?php echo jmc_icon( 'graduation-cap' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
 	<div>
 		<p class="education-label">Education</p>
-		<p class="education-title">Bachelor of Information Technology</p>
+		<p class="education-title">Bachelor of Science in Information Technology</p>
 		<p class="education-meta">Lyceum of the Philippines Laguna <span aria-hidden="true">·</span> Completed 2023</p>
 	</div>
 </div>
