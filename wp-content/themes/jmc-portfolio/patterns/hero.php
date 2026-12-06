@@ -10,15 +10,17 @@
  * are resume facts only: change them when the resume changes.
  */
 
-// Sized copies so phones don't download the 1026px original (made from it with GD at q80).
+// Sized copies cut from the Commons original with GD at q80 (see SOURCES.md), so phones
+// don't download the 1500px one; desktop `sizes` asks for 2x the ~470px display width.
 // Custom HTML rather than an Image block: core/image's saved markup has no srcset, so adding
 // one would make the Site Editor flag the block as invalid.
 $hero_src    = get_theme_file_uri( 'assets/images/hero-code.webp' );
 $hero_srcset = sprintf(
-	'%s 480w, %s 768w, %s 1026w',
+	'%s 480w, %s 768w, %s 1026w, %s 1500w',
 	get_theme_file_uri( 'assets/images/hero-code-480.webp' ),
 	get_theme_file_uri( 'assets/images/hero-code-768.webp' ),
-	$hero_src
+	$hero_src,
+	get_theme_file_uri( 'assets/images/hero-code-1500.webp' )
 );
 ?>
 <!-- wp:group {"tagName":"section","anchor":"top","align":"wide","className":"hero","layout":{"type":"default"}} -->
